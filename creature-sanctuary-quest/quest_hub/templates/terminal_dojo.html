@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% block title %}Terminal Dojo{% endblock %}
+{% block content %}
+{% include "partials/explain.html" %}
+<p>Belt progress: <strong>{{ level }}/5</strong> — finish them in order.</p>
+
+<article>
+  <header><h2>Belt 1 — Meet the terminal {% if progress.terminal.meet_terminal %}<span class="done">✓</span>{% endif %}</h2></header>
+  <p>A terminal is a text window where you <em>type orders</em> to the computer (instead of clicking).</p>
+  <ul>
+    <li>Windows: PowerShell or Terminal</li>
+    <li>Mac: Terminal</li>
+    <li>Chromebook Linux: Terminal app</li>
+  </ul>
+  <p>Open it once so it feels less scary. You don't need to type anything yet.</p>
+  {% if not progress.terminal.meet_terminal %}
+  <form method="POST"><input type="hidden" name="step" value="meet_terminal" /><button type="submit">I opened a terminal</button></form>
+  {% endif %}
+</article>
+
+<article>
+  <header><h2>Belt 2 — Talk to Python {% if progress.terminal.python_version %}<span class="done">✓</span>{% endif %}</h2></header>
+  {% if level >= 1 %}
+  <p>In the terminal, type this and press Enter:</p>
+  <pre>python --version</pre>
+  <p>You should see something like <code>Python 3.12.x</code>. (Some machines use <code>python3 --version</code>.)</p>
+  <form method="POST" action="{{ url_for('check_python') }}" style="display:inline">
+    <button type="submit" class="secondary">Auto-detect from Quest Hub</button>
+  </form>
+  {% if not progress.terminal.python_version %}
+  <form method="POST" style="display:inline"><input type="hidden" name="step" value="python_version" /><button type="submit">I ran it myself</button></form>
+  {% endif %}
+  {% else %}
+  <p class="todo">Locked — finish Belt 1.</p>
+  {% endif %}
+</article>
+
+<article>
+  <header><h2>Belt 3 — Install tools {% if progress.terminal.pip_install %}<span class="done">✓</span>{% endif %}</h2></header>
+  {% if level >= 2 %}
+  <p>Go into your project folder, then install the tiny requirements list:</p>
+  <pre>cd path\to\creature-sanctuary-quest
+python -m pip install -r requirements.txt</pre>
+  {% if not progress.terminal.pip_install %}
+  <form method="POST"><input type="hidden" name="step" value="pip_install" /><button type="submit">Install finished</button></form>
+  {% endif %}
+  {% else %}
+  <p class="todo">Locked — finish Belt 2.</p>
+  {% endif %}
+</article>
+
+<article>
+  <header><h2>Belt 4 — Run a game file {% if progress.terminal.run_stage1 %}<span class="done">✓</span>{% endif %}</h2></header>
+  {% if level >= 3 %}
+  <p>Now YOU start Stage 1 from the terminal (same engine you built in the Code Lab):</p>
+  <pre>python stage_1_terminal_pet/starter.py</pre>
+  <p>Fill any remaining TODOs in <code>starter.py</code> if the game asks you to. Play one round, then quit.</p>
+  {% if not progress.terminal.run_stage1 %}
+  <form method="POST"><input type="hidden" name="step" value="run_stage1" /><button type="submit">I ran Stage 1 from the terminal</button></form>
+  {% endif %}
+  {% else %}
+  <p class="todo">Locked — finish Belt 3.</p>
+  {% endif %}
+</article>
+
+<article>
+  <header><h2>Belt 5 — Quest check (pytest) {% if progress.terminal.run_pytest %}<span class="done">✓</span>{% endif %}</h2></header>
+  {% if level >= 4 %}
+  <p>Automated rank-up check — this is how Stages 2–6 prove your Core Path:</p>
+  <pre>pytest stage_1_terminal_pet/test_stage_1.py -s</pre>
+  {% if not progress.terminal.run_pytest %}
+  <form method="POST"><input type="hidden" name="step" value="run_pytest" /><button type="submit">pytest passed — belt 5!</button></form>
+  {% endif %}
+  {% else %}
+  <p class="todo">Locked — finish Belt 4.</p>
+  {% endif %}
+</article>
+
+{% if level >= 5 %}
+<article class="flash-ok">
+  <h2>🏆 Terminal Dojo complete</h2>
+  <p>You can operate the curriculum without training wheels. Next missions live in folders — start Stage 2:</p>
+  <pre>python stage_2_creature_oop/starter.py
+pytest stage_2_creature_oop/test_stage_2.py -s</pre>
+  <p>Keep this hub open as your map anytime: World · Playground · Dojo.</p>
+</article>
+{% endif %}
+{% endblock %}

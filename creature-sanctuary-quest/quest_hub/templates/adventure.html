@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quest Adventure — blocks first, then Python</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='adventure.css', v='5') }}" />
+</head>
+<body>
+  <div class="shell">
+    <div class="top">
+      <h1>🧱 Quest Adventure</h1>
+      <div class="top-actions">
+        <div class="world-chip" id="worldChip">World: {{ world.theme }}</div>
+        <button type="button" class="secondary" id="helperOpen">🛟 Helper</button>
+      </div>
+    </div>
+
+    <p class="muted" style="margin-top:0">
+      One page · one step · ask <strong>Hint</strong> anytime · open <strong>Helper</strong> for recipes &amp; commands.
+    </p>
+    <div class="dots" id="dots" aria-label="Progress"></div>
+
+    {% macro goal_hint(step_id) -%}
+      <div class="goal">{{ step_goals.get(step_id, '') }}</div>
+      <div class="hint-box" data-hint-step="{{ step_id }}">
+        <button type="button" class="secondary hint-btn">💡 Need a hint?</button>
+        <ol class="hint-list" hidden></ol>
+      </div>
+    {%- endmacro %}
+
+    <section class="panel" data-step="welcome">
+      <p class="kicker">Step 1 · Welcome</p>
+      <h2>What are we making?</h2>
+      {{ goal_hint('welcome') }}
+      <p>A tiny game. Characters have three meters:</p>
+      <div class="blocks">
+        <div class="block data">🎒 Need (hunger)</div>
+        <div class="block motion">⚡ Energy</div>
+        <div class="block looks">⭐ XP</div>
+      </div>
+      <div class="help">
+        <strong>How this page works:</strong> finish the Goal → use Hint if stuck → press the green button.
+        Helper (top right) always has cheat sheets.
+      </div>
+      <div class="nav-row">
+        <button type="button" class="good" data-complete="welcome">Got it — invent my world →</button>
+      </div>
+    </section>
+
+    <section class="panel" data-step="world">
+      <p class="kicker">Step 2 · Your story</p>
+      <h2>Name your world</h2>
+      {{ goal_hint('world') }}
+      <p>Still not coding. Pick a pack or invent a name.</p>
+      <div class="big-choices" id="packChoices">
+        {% for d in demos %}
+        <button type="button" class="choice" data-pack="{{ d }}">
+          <strong>{{ d.replace('_', ' ').title() }}</strong>
+          <div class="muted">Tap to select</div>
+        </button>
+        {% endfor %}
+        <button type="button" class="choice" data-pack="">
+          <strong>Blank — invent my own</strong>
+          <div class="muted">Type a name below</div>
+        </button>
+      </div>
+      <label>World name
+        <input id="themeInput" type="text" value="{{ world.theme }}" />
+      </label>
+      <label>One character is called a…
+        <input id="entityInput" type="text" value="{{ world.entity_word }}" placeholder="chef / pilot / skater / pet" />
+      </label>
+      <div class="nav-row">
+        <button type="button" class="secondary" data-goto="welcome">← Back</button>
+        <button type="button" class="good" id="saveWorldBtn">Save world →</button>
+      </div>
+      <div id="worldToast"></div>
+    </section>
+
+    <section class="panel" data-step="play">
+      <p class="kicker">Step 3 · Feel the rules</p>
+      <h2>Click before you code</h2>
+      {{ goal_hint('play') }}
+      <div class="stage-card">
+        <h3 id="petTitle">Buddy</h3>
+        <label id="lblNeed">Need</label>
+        <progress id="barNeed" max="100" value="50"></progress>
+        <label id="lblEnergy">Energy</label>
+        <progress id="barEnergy" max="100" value="50"></progress>
+        <p id="xpLine">⭐ XP: 0</p>
+        <div class="nav-row">
+          <button type="button" id="btnFeed" class="secondary">Care</button>
+          <button type="button" id="btnRest" class="secondary">Rest</button>
+          <button type="button" id="btnTrain">Train</button>
+        </div>
+        <p id="playLog" class="muted">Try each button once.</p>
+      </div>
+      <div class="nav-row">
+        <button type="button" class="secondary" data-goto="world">← Back</button>
+        <button type="button" class="good" data-complete="play" id="playNext" disabled>I see how meters move →</button>
+      </div>
+    </section>
+
+    <section class="panel" data-step="blocks_var">
+      <p class="kicker">Step 4 · Block: variable</p>
+      <h2>A labeled box for a number</h2>
+      {{ goal_hint('blocks_var') }}
+      <div class="blocks">
+        <div class="block data">set energy to <input class="slot" value="50" readonly /></div>
+      </div>
+      <div class="help"><strong>Quiz:</strong> energy is 50. Train removes 20. What is left?</div>
+      <div class="palette">
+        <button type="button" class="block ops quiz" data-ans="30">30</button>
+        <button type="button" class="block ops quiz" data-ans="70">70</button>
+        <button type="button" class="block ops quiz" data-ans="20">20</button>
+      </div>
+      <div id="varToast"></div>
+      <div class="nav-row">
+        <button type="button" class="secondary" data-goto="play">← Back</button>
+        <button type="button" class="good" data-complete="blocks_var" id="varNext" disabled>Next →</button>
+      </div>
+    </section>
+
+    <section class="panel" data-step="blocks_bag">
+      <p class="kicker">Step 5 · Block: backpack</p>
+      <h2>Dictionary = many pockets</h2>
+      {{ goal_hint('blocks_bag') }}
+      <div class="blocks">
+        <div class="block data">backpack pet</div>
+        <div class="block looks">name → Rookie</div>
+        <div class="block motion">hunger → 50</div>
+        <div class="block ops">energy → 50</div>
+        <div class="block control">xp → 0</div>
+      </div>
+      <div class="help"><strong>Quiz:</strong> To change only energy, which pocket?</div>
+      <div class="palette">
+        <button type="button" class="block quiz2" data-ans="energy">energy</button>
+        <button type="button" class="block quiz2" data-ans="name">name</button>
+        <button type="button" class="block quiz2" data-ans="xp">xp</button>
+      </div>
+      <div id="bagToast"></div>
+      <div class="nav-row">
+        <button type="button" class="secondary" data-goto="blocks_var">← Back</button>
+        <button type="button" class="good" data-complete="blocks_bag" id="bagNext" disabled>Next →</button>
+      </div>
+    </section>
+
+    <section class="panel" data-step="blocks_if">
+      <p class="kicker">Step 6 · Block: if</p>
+      <h2>Only Train when energy is enough</h2>
+      {{ goal_hint('blocks_if') }}
+      <div class="blocks">
+        <div class="block control">if energy ≥ 20 then</div>
+        <div class="block motion" style="margin-left:1rem">change energy by −20</div>
+        <div class="block looks" style="margin-left:1rem">change xp by +30</div>
+        <div class="block control">else</div>
+        <div class="block looks" style="margin-left:1rem">say “too tired!”</div>
+      </div>
+      <div class="help"><strong>Quiz:</strong> energy is 10. Does Train work?</div>
+      <div class="palette">
+        <button type="button" class="block quiz3" data-ans="no">No</button>
+        <button type="button" class="block quiz3" data-ans="yes">Yes</button>
+      </div>
+      <div id="ifToast"></div>
+      <div class="nav-row">
+        <button type="button" class="secondary" data-goto="blocks_bag">← Back</button>
+        <button type="button" class="good" data-complete="blocks_if" id="ifNext" disabled>Build Care stack →</button>
+      </div>
+    </section>
+
+    <section class="panel" data-step="blocks_build">
+      <p class="kicker">Step 7 · Stack blocks</p>
+      <h2>Build Care / Feed</h2>
+      {{ goal_hint('blocks_build') }}
+      <p>Tap pieces in the correct order (wrong piece = joke trap).</p>
+      <div class="palette" id="feedPalette">
+        <button type="button" class="block motion feed-piece" data-id="hunger">change hunger by −20</button>
+        <button type="button" class="block looks feed-piece" data-id="xp">change xp by +10</button>
+        <button type="button" class="block control feed-piece" data-id="wrong">delete the pet</button>
+      </div>
+      <p class="muted">Your stack:</p>
+      <div class="blocks" id="feedStack"></div>
+      <div id="feedToast"></div>
+      <div class="nav-row">
+        <button type="button" class="secondary" id="feedReset">Reset</button>
+        <button type="button" class="secondary" data-goto="blocks_if">← Back</button>
+        <button type="button" class="good" data-complete="blocks_build" id="feedNext" disabled>Looks right →</button>
+      </div>
+    </section>
+
+    <section class="panel" data-step="blocks_python">
+      <p class="kicker">Step 8 · Blocks become Python</p>
+      <h2>Computer spelling of your stack</h2>
+      {{ goal_hint('blocks_python') }}
+      <div class="python-reveal">pet["hunger"] = max(0, pet["hunger"] - 20)
+pet["xp"] = pet["xp"] + 10</div>
+      <div class="help">
+        <strong>Translation:</strong> <code>pet["hunger"]</code> means “open the hunger pocket.”
+        Helper → Code recipes has the full Stage 1 shapes.
+      </div>
+      <div class="nav-row">
+        <button type="button" class="secondary" data-goto="blocks_build">← Back</button>
+        <button type="button" class="good" data-complete="blocks_python">Try typing a little →</button>
+      </div>
+    </section>
+
+    <section class="panel" data-step="code_lab">
+      <p class="kicker">Step 9 · First typed code</p>
+      <h2>Fill the function recipes</h2>
+      {{ goal_hint('code_lab') }}
+      <div class="help">
+        <strong>Do this:</strong> replace each <code>pass</code> / finish each function using Helper → <em>Code recipes</em>.
+        Then press <strong>Check my code</strong>. Red messages tell you which part still needs work.
+      </div>
+      <textarea class="code" id="codeArea"></textarea>
+      <div class="nav-row">
+        <button type="button" class="secondary" data-goto="blocks_python">← Back</button>
+        <button type="button" class="secondary" id="helperOpen2">Open Code recipes</button>
+        <button type="button" id="runLab">Check my code</button>
+      </div>
+      <div id="labToast"></div>
+    </section>
+
+    <section class="panel" data-step="terminal">
+      <p class="kicker">Step 10 · Terminal belts</p>
+      <h2>One command at a time</h2>
+      {{ goal_hint('terminal') }}
+      <div class="help">
+        <strong>Where is Terminal?</strong> Windows: Start → type PowerShell. Mac: Spotlight → Terminal.
+        Chromebook: Linux terminal (if enabled). Copy the gray boxes exactly.
+      </div>
+      <div class="belt" data-belt="0">
+        <strong>Belt 1</strong> — Open Terminal / PowerShell
+        <div class="nav-row"><button type="button" class="secondary belt-btn" data-belt-id="meet_terminal">I opened it</button></div>
+      </div>
+      <div class="belt locked" data-belt="1">
+        <strong>Belt 2</strong>
+        <code class="cmd">python --version</code>
+        <div class="nav-row">
+          <button type="button" class="secondary" id="autoPy">Auto-detect</button>
+          <button type="button" class="secondary belt-btn" data-belt-id="python_version">I ran it</button>
+        </div>
+      </div>
+      <div class="belt locked" data-belt="2">
+        <strong>Belt 3</strong>
+        <code class="cmd">python -m pip install -r requirements.txt</code>
+        <div class="nav-row"><button type="button" class="secondary belt-btn" data-belt-id="pip_install">Done</button></div>
+      </div>
+      <div class="belt locked" data-belt="3">
+        <strong>Belt 4</strong>
+        <code class="cmd">python stage_1_terminal_pet/starter.py</code>
+        <div class="nav-row"><button type="button" class="secondary belt-btn" data-belt-id="run_stage1">I ran it</button></div>
+      </div>
+      <div class="belt locked" data-belt="4">
+        <strong>Belt 5</strong>
+        <code class="cmd">pytest stage_1_terminal_pet/test_stage_1.py -s</code>
+        <div class="nav-row"><button type="button" class="good belt-btn" data-belt-id="run_pytest">pytest passed</button></div>
+      </div>
+      <div id="termToast"></div>
+    </section>
+
+    <section class="panel" data-step="graduate">
+      <p class="kicker">Done with training wheels · 0 → 100 path</p>
+      <h2>Stages 2–6 — one skill at a time</h2>
+      {{ goal_hint('graduate') }}
+      <p>Same game, bigger powers. Unlock the next folder only after the previous pytest is green. Open each folder’s <code>MISSION.md</code>.</p>
+      <div id="stageRoadmap" class="stage-roadmap" aria-live="polite">
+        <p class="muted">Loading roadmap…</p>
+      </div>
+      <div id="stageToast"></div>
+      <div class="help">
+        <strong>How to rank up:</strong> edit that folder’s <code>starter.py</code> → run the commands → press <em>Check this stage</em> here (or run pytest yourself).
+      </div>
+      <p class="muted">Offline helpers: <code>HELPER.md</code> · skills map: <code>OUTCOMES.md</code> · AI coaches: <code>TUTOR_RULES.md</code></p>
+      <div class="nav-row">
+        <button type="button" class="secondary" data-goto="welcome">Replay adventure</button>
+        <button type="button" class="secondary" id="helperOpen3">Open Helper</button>
+        <button type="button" class="secondary" id="refreshStages">Refresh roadmap</button>
+      </div>
+    </section>
+  </div>
+
+  {# ---- Helper drawer (always available) ---- #}
+  <aside id="helperDrawer" class="helper-drawer" hidden>
+    <div class="helper-head">
+      <strong>🛟 Helper &amp; reference</strong>
+      <button type="button" class="secondary" id="helperClose">Close</button>
+    </div>
+    <p class="muted">Cheat sheets for every step. Hints on each page stay gentle; this is the full reference.</p>
+    {% for card in reference_cards %}
+    <details class="ref-card" id="ref-{{ card.id }}">
+      <summary>{{ card.title }}</summary>
+      <pre class="ref-body">{{ card.body }}</pre>
+    </details>
+    {% endfor %}
+    <p class="muted">Project files: <code>HELPER.md</code>, each stage’s <code>MISSION.md</code>, <code>solution/</code> (last resort).</p>
+  </aside>
+  <div id="helperScrim" class="helper-scrim" hidden></div>
+
+  <script>
+    window.QUEST = {
+      step: {{ progress.step|tojson }},
+      completed: {{ progress.completed|tojson }},
+      terminal: {{ progress.terminal|tojson }},
+      world: {{ world|tojson }},
+      steps: {{ steps|tojson }},
+      codeTemplate: {{ code_template|tojson }},
+      hints: {{ step_hints|tojson }},
+      goals: {{ step_goals|tojson }}
+    };
+  </script>
+  <script src="{{ url_for('static', filename='adventure.js', v='5') }}"></script>
+</body>
+</html>

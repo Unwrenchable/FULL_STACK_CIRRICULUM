@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: creature-sanctuary-quest
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # Deploy the finished Stage 5 solution (swap to starter.py after you beat the TODOs!)
+    startCommand: python stage_5_live_fullstack/solution/app.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.0"
+      - key: SECRET_KEY
+        generateValue: true

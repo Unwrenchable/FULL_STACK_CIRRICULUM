@@ -1,0 +1,28 @@
+{# Unified explanation card: why / do / next. Pass step=... #}
+<article class="explain">
+  <header>
+    <p class="eyebrow">You are here · Step {{ step.num }} · {{ step.status }}</p>
+    <h2>{{ step.title }}</h2>
+  </header>
+  <div class="grid">
+    <div>
+      <h3>Why</h3>
+      <p>{{ step.why }}</p>
+    </div>
+    <div>
+      <h3>Do this</h3>
+      <p>{{ step.do }}</p>
+      <p><small>Where: {{ step.where }}</small></p>
+    </div>
+  </div>
+  {% if step.next %}
+  <footer>
+    <strong>Next:</strong> {{ step.next.title }}
+    {% if step.next.endpoint %}
+      · <a href="{{ url_for(step.next.endpoint) }}">continue →</a>
+    {% else %}
+      · <code class="cmd">{{ step.next.do }}</code>
+    {% endif %}
+  </footer>
+  {% endif %}
+</article>

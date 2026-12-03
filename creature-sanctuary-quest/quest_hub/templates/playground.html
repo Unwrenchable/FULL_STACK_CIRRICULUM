@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Playground{% endblock %}
+{% block content %}
+{% include "partials/explain.html" %}
+
+<article>
+  <header>
+    <h2 id="pet-title">Loading…</h2>
+    <p id="pet-stats"></p>
+  </header>
+  <progress id="hunger-bar" value="50" max="100"></progress>
+  <progress id="energy-bar" value="50" max="100"></progress>
+  <footer class="grid">
+    <button type="button" id="btn-feed">Care</button>
+    <button type="button" id="btn-rest" class="secondary">Rest</button>
+    <button type="button" id="btn-train" class="contrast">Train</button>
+  </footer>
+  <p id="log"><em>Try each action a few times…</em></p>
+</article>
+
+<form method="POST" action="{{ url_for('playground_done') }}">
+  <button type="submit">I get it — continue to Code Lab →</button>
+</form>
+
+<script>
+  const labels = {
+    hunger: {{ world.stats.hunger.label|tojson }},
+    energy: {{ world.stats.energy.label|tojson }},
+    xp: {{ world.stats.xp.label|tojson }},
+    feed: {{ world.actions.feed.label|tojson }},
+    rest: {{ world.actions.rest.label|tojson }},
+    train: {{ world.actions.train.label|tojson }},
+    name: {{ world.default_name|tojson }},
+    type: {{ world.default_type|tojson }},
+    entity: {{ world.entity_word|tojson }},
+  };
+  const pet = { hunger: 50, energy: 50, xp: 0 };
+  let clicks = 0;
+
+  document.getElementById('btn-feed').textContent = labels.feed;
+  document.getElementById('btn-rest').textContent = labels.rest;
+  document.getElementById('btn-train').textContent = labels.train;
+
+  function render(msg) {
+    document.getElementById('pet-title').textContent = `${labels.name} the ${labels.type} (${labels.entity})`;
+    document.getElementById('pet-stats').textContent =
+      `${labels.hunger}: ${pet.hunger}/100 · ${labels.energy}: ${pet.energy}/100 · ${labels.xp}: ${pet.xp}`;
+    document.getElementById('hunger-bar').value = pet.hunger;
+    document.getElementById('energy-bar').value = pet.energy;
+    if (msg) document.getElementById('log').textContent = msg;
+  }
+
+  document.getElementById('btn-feed').onclick = () => {
+    pet.hunger = Math.max(0, pet.hunger - 20);
+    pet.xp += 10;
+    clicks++;
+    render(`${labels.feed}: need down, XP up`);
+  };
+  document.getElementById('btn-rest').onclick = () => {
+    pet.energy = Math.min(100, pet.energy + 25);
+    pet.hunger = Math.min(100, pet.hunger + 10);
+    clicks++;
+    render(`${labels.rest}: energy up (need creeps up)`);
+  };
+  document.getElementById('btn-train').onclick = () => {
+    if (pet.energy >= 20) {
+      pet.energy -= 20;
+      pet.hunger = Math.min(100, pet.hunger + 15);
+      pet.xp += 30;
+      clicks++;
+      render(`${labels.train}: big XP!`);
+    } else {
+      render(`Too tired for ${labels.train} — try ${labels.rest} first.`);
+    }
+  };
+  render('Same math you will code next.');
+</script>
+{% endblock %}

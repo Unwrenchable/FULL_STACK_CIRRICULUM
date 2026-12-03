@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Code Lab{% endblock %}
+{% block content %}
+{% include "partials/explain.html" %}
+<p>Tip: keep engine keys <code>hunger</code>, <code>energy</code>, <code>xp</code>. Labels live in your world file.</p>
+
+<form method="POST">
+  <textarea class="code" name="code" spellcheck="false">{{ default_code }}</textarea>
+  <button type="submit">▶️ Run Checks</button>
+</form>
+
+{% if result %}
+<article>
+  <h3>{{ 'PASSED' if result.passed else 'Keep going' }}</h3>
+  <pre class="lab">{% for line in result.log %}{{ line }}
+{% endfor %}</pre>
+</article>
+{% endif %}
+
+{% if progress.code_lab_passed %}
+<p class="flash-ok">Next: <a href="{{ url_for('terminal_dojo') }}">Terminal Dojo</a> — you'll learn to run the same checks yourself.</p>
+{% endif %}
+{% endblock %}

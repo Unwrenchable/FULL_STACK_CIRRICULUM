@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creature Sanctuary Portal</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>🏰 Virtual Creature Sanctuary</h1>
+      <p>Care for your creatures, earn XP, and level up your team!</p>
+    </header>
+
+    <article>
+      <h3>🥚 Hatch a New Creature</h3>
+      <form action="/hatch" method="POST" class="grid">
+        <input type="text" name="name" placeholder="Creature Name (e.g., Nova)" required />
+        <select name="species">
+          <option value="Dragon">🐉 Dragon</option>
+          <option value="Fox">🦊 Fox</option>
+          <option value="Phoenix">🔥 Phoenix</option>
+          <option value="Turtle">🐢 Turtle</option>
+          <option value="Slime">🟢 Slime</option>
+        </select>
+        <button type="submit">Hatch Egg!</button>
+      </form>
+    </article>
+
+    <section class="grid">
+      {# TODO 4: This Jinja loop paints one card per creature.
+         Study how loop.index0 builds /action/0/feed, /action/1/feed, ... #}
+      {% for pet in creatures %}
+      <article>
+        <header>
+          <h2>{{ pet.avatar }} {{ pet.name }} <small>(Lvl {{ pet.level }})</small></h2>
+          <small>Species: {{ pet.species }} | ⭐ XP: {{ pet.xp }}</small>
+        </header>
+        <p>🍖 Hunger: <strong>{{ pet.hunger }}/100</strong></p>
+        <progress value="{{ pet.hunger }}" max="100"></progress>
+        <p>⚡ Energy: <strong>{{ pet.energy }}/100</strong></p>
+        <progress value="{{ pet.energy }}" max="100"></progress>
+        <footer class="grid">
+          <form action="/action/{{ loop.index0 }}/feed" method="POST">
+            <button type="submit">🍎 Feed</button>
+          </form>
+          <form action="/action/{{ loop.index0 }}/rest" method="POST">
+            <button type="submit" class="secondary">💤 Rest</button>
+          </form>
+        </footer>
+      </article>
+      {% else %}
+      <p>🥚 No creatures yet — hatch your first egg above!</p>
+      {% endfor %}
+    </section>
+  </main>
+</body>
+</html>

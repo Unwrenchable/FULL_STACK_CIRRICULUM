@@ -1,0 +1,26 @@
+{
+  "theme": "Starship Crew Academy",
+  "tagline": "Keep pilots fueled, rested, and ready for warp!",
+  "entity_word": "pilot",
+  "entity_word_plural": "pilots",
+  "types": ["Comet Scout", "Nebula Medic", "Asteroid Engineer", "Quasar Captain"],
+  "default_name": "Nova",
+  "default_type": "Comet Scout",
+  "stats": {
+    "hunger": { "label": "Fuel Need", "emoji": "⛽" },
+    "energy": { "label": "Stamina", "emoji": "🔋" },
+    "xp": { "label": "Rank Points", "emoji": "🚀" }
+  },
+  "actions": {
+    "feed": { "label": "Refuel", "emoji": "⛽", "menu": "1" },
+    "rest": { "label": "Cryo Nap", "emoji": "😴", "menu": "2" },
+    "train": { "label": "Sim Flight", "emoji": "🛸", "menu": "3" },
+    "battle": { "label": "Dogfight Drill", "emoji": "💥", "menu": "6" }
+  },
+  "flavor": {
+    "welcome": "Bridge online — Starship Crew Academy!",
+    "hatch": "joined the roster!",
+    "quit": "Autopilot engaged. Good shift, Commander."
+  },
+  "creative_notes": "Secret idea: galaxy map unlock at Rank 5."
+}

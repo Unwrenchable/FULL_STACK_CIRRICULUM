@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Live Creature Sanctuary</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>⚡ Live Creature Sanctuary</h1>
+      <p>Zero page reloads — powered by Python JSON APIs + Vanilla JavaScript!</p>
+    </header>
+
+    <article>
+      <form action="/hatch" method="POST" class="grid">
+        <input type="text" name="name" placeholder="Creature Name" required />
+        <select name="species">
+          <option value="Phoenix">🔥 Phoenix</option>
+          <option value="Dragon">🐉 Dragon</option>
+          <option value="Fox">🦊 Fox</option>
+          <option value="Turtle">🐢 Turtle</option>
+          <option value="Slime">🟢 Slime</option>
+        </select>
+        <button type="submit">🥚 Hatch New Creature</button>
+      </form>
+    </article>
+
+    <section class="grid">
+      {% for pet in creatures %}
+      <article id="card-{{ pet.id }}">
+        <header>
+          <h3>{{ pet.name }} <small>(Lvl <span id="level-{{ pet.id }}">{{ pet.level }}</span>)</small></h3>
+          <small>⭐ XP: <span id="xp-{{ pet.id }}">{{ pet.xp }}</span></small>
+        </header>
+        <p>🍖 Hunger: <strong id="hunger-{{ pet.id }}">{{ pet.hunger }}</strong>/100</p>
+        <p>⚡ Energy: <strong id="energy-{{ pet.id }}">{{ pet.energy }}</strong>/100</p>
+        <footer class="grid">
+          <button type="button" onclick="sendAction({{ pet.id }}, 'feed')">🍎 Feed</button>
+          <button type="button" class="secondary" onclick="sendAction({{ pet.id }}, 'rest')">💤 Rest</button>
+        </footer>
+      </article>
+      {% endfor %}
+    </section>
+  </main>
+
+  <script>
+    // TODO 2: Talk to the Python API without reloading the page!
+    // 1) await fetch(`/api/action/${id}/${move}`, { method: "POST" })
+    // 2) const data = await response.json()
+    // 3) Update hunger/energy/xp/level spans with data.hunger, etc.
+    async function sendAction(id, move) {
+      // Hint (pizza shop theme): const res = await fetch(`/api/ovens/${id}/bake`, { method: "POST" });
+      alert("Finish TODO 2 in live_dashboard.html to make stats update live!");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+{
+  "theme": "Neon Pizza Empire",
+  "tagline": "Toss dough, cool ovens, chase citywide fame!",
+  "entity_word": "chef",
+  "entity_word_plural": "chefs",
+  "types": ["Margherita Mage", "Pepperoni Knight", "Garlic Bard", "Truffle Ninja"],
+  "default_name": "Slice",
+  "default_type": "Margherita Mage",
+  "stats": {
+    "hunger": { "label": "Craving", "emoji": "🍕" },
+    "energy": { "label": "Oven Heat", "emoji": "🔥" },
+    "xp": { "label": "Fame", "emoji": "🌟" }
+  },
+  "actions": {
+    "feed": { "label": "Serve Slice", "emoji": "🍕", "menu": "1" },
+    "rest": { "label": "Cool Oven", "emoji": "❄️", "menu": "2" },
+    "train": { "label": "Practice Toss", "emoji": "🤹", "menu": "3" },
+    "battle": { "label": "Cook-Off", "emoji": "🥊", "menu": "6" }
+  },
+  "flavor": {
+    "welcome": "Welcome to Neon Pizza Empire!",
+    "hatch": "clocked in for the dinner rush!",
+    "quit": "Kitchen closed — nice service tonight!"
+  },
+  "creative_notes": "Secret idea: rival shop leaderboard by Fame."
+}

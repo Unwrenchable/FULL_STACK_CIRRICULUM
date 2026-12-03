@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}World Builder{% endblock %}
+{% block content %}
+{% include "partials/explain.html" %}
+
+{% if demos %}
+<article>
+  <h3>Quick remix packs</h3>
+  <div class="grid">
+    {% for d in demos %}
+    <form method="POST" action="{{ url_for('load_demo', name=d) }}">
+      <button type="submit" class="outline">Load {{ d }}</button>
+    </form>
+    {% endfor %}
+  </div>
+</article>
+{% endif %}
+
+<form method="POST">
+  <label>Theme <input name="theme" value="{{ current.theme }}" required /></label>
+  <label>Tagline <input name="tagline" value="{{ current.tagline }}" /></label>
+  <div class="grid">
+    <label>Entity word <input name="entity_word" value="{{ current.entity_word }}" /></label>
+    <label>Plural <input name="entity_word_plural" value="{{ current.entity_word_plural }}" /></label>
+  </div>
+  <label>Types (comma-separated, ≥3)
+    <input name="types" value="{{ current.types|join(', ') }}" required />
+  </label>
+  <label>Default name <input name="default_name" value="{{ current.default_name }}" /></label>
+
+  <h3>Stat labels (engine keys stay hunger / energy / xp)</h3>
+  <div class="grid">
+    <label>hunger label <input name="stat_hunger" value="{{ current.stats.hunger.label }}" /></label>
+    <label>emoji <input name="emoji_hunger" value="{{ current.stats.hunger.emoji }}" /></label>
+  </div>
+  <div class="grid">
+    <label>energy label <input name="stat_energy" value="{{ current.stats.energy.label }}" /></label>
+    <label>emoji <input name="emoji_energy" value="{{ current.stats.energy.emoji }}" /></label>
+  </div>
+  <div class="grid">
+    <label>xp label <input name="stat_xp" value="{{ current.stats.xp.label }}" /></label>
+    <label>emoji <input name="emoji_xp" value="{{ current.stats.xp.emoji }}" /></label>
+  </div>
+
+  <h3>Action labels</h3>
+  <div class="grid">
+    <label>feed → <input name="act_feed" value="{{ current.actions.feed.label }}" /></label>
+    <label>rest → <input name="act_rest" value="{{ current.actions.rest.label }}" /></label>
+    <label>train → <input name="act_train" value="{{ current.actions.train.label }}" /></label>
+    <label>battle → <input name="act_battle" value="{{ current.actions.battle.label }}" /></label>
+  </div>
+
+  <label>Welcome message <input name="welcome" value="{{ current.flavor.welcome }}" /></label>
+  <label>Hatch / join line <input name="hatch" value="{{ current.flavor.hatch }}" /></label>
+  <label>Quit line <input name="quit" value="{{ current.flavor.quit }}" /></label>
+  <label>Creative notes / secret feature
+    <textarea name="creative_notes">{{ current.creative_notes }}</textarea>
+  </label>
+  <button type="submit">💾 Save my_world.json</button>
+</form>
+{% endblock %}

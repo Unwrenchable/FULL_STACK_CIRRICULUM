@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}Quest Hub{% endblock %} · Creature Sanctuary Quest</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='hub.css') }}" />
+</head>
+<body>
+  <main class="container">
+    <nav class="topnav">
+      <ul>
+        <li><strong><a href="{{ url_for('home') }}">🧭 Quest Hub</a></strong></li>
+      </ul>
+      <ul>
+        <li><a href="{{ url_for('home') }}">Map</a></li>
+        <li><a href="{{ url_for('world_builder') }}">World</a></li>
+        <li><a href="{{ url_for('playground') }}">Play</a></li>
+        <li><a href="{{ url_for('code_lab') }}">Code</a></li>
+        <li><a href="{{ url_for('terminal_dojo') }}">Terminal</a></li>
+      </ul>
+    </nav>
+
+    {% include "partials/path.html" with context %}
+
+    <p class="worldline">
+      World: <strong>{{ world.theme }}</strong>
+      <span class="muted">— {{ world.tagline }}</span>
+      · Terminal belts {{ terminal_level }}/5
+    </p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <p class="{{ 'flash-ok' if category == 'success' else 'flash-err' }}">{{ message }}</p>
+      {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>

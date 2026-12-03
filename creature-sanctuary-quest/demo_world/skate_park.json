@@ -1,0 +1,26 @@
+{
+  "theme": "Midnight Skate Park",
+  "tagline": "Snack, rest, land tricks — climb the style ranks!",
+  "entity_word": "skater",
+  "entity_word_plural": "skaters",
+  "types": ["Vert Fox", "Street Owl", "Park Gecko", "Rail Raven"],
+  "default_name": "Kickflip",
+  "default_type": "Vert Fox",
+  "stats": {
+    "hunger": { "label": "Snack Meter", "emoji": "🍩" },
+    "energy": { "label": "Stamina", "emoji": "🛹" },
+    "xp": { "label": "Style", "emoji": "✨" }
+  },
+  "actions": {
+    "feed": { "label": "Grab Snack", "emoji": "🍩", "menu": "1" },
+    "rest": { "label": "Bench Break", "emoji": "🪑", "menu": "2" },
+    "train": { "label": "Practice Trick", "emoji": "🛹", "menu": "3" },
+    "battle": { "label": "Versus Run", "emoji": "🏁", "menu": "6" }
+  },
+  "flavor": {
+    "welcome": "Lights on at Midnight Skate Park!",
+    "hatch": "dropped into the bowl!",
+    "quit": "Park's closing — sick session!"
+  },
+  "creative_notes": "Secret idea: film a trick clip artifact in Stage 5."
+}

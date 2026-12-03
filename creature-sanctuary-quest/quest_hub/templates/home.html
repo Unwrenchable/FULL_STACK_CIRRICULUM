@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Map{% endblock %}
+{% block content %}
+<header class="focus-hero">
+  <p class="eyebrow">One path · your story · browser first</p>
+  <h1>Your Quest Map</h1>
+  <p>Same skill highway for everyone. Your world theme rides on top. Follow the glowing step — that’s where you are.</p>
+</header>
+
+<article class="explain focus-hero">
+  <header>
+    <p class="eyebrow">Suggested next</p>
+    <h2>{{ focus.num }}. {{ focus.title }}</h2>
+  </header>
+  <p><strong>Why:</strong> {{ focus.why }}</p>
+  <p><strong>Do:</strong> {{ focus.do }}</p>
+  {% if focus.endpoint %}
+    <p><a href="{{ url_for(focus.endpoint) }}" role="button">Continue here →</a></p>
+  {% else %}
+    <p class="cmd">{{ focus.do }}</p>
+    <p><small>Open that stage’s <code>MISSION.md</code> for Core Path + Creative Path.</small></p>
+  {% endif %}
+</article>
+
+<h2>Full path</h2>
+<div class="map-grid">
+  {% for step in journey %}
+  <article class="map-card {{ step.status }}">
+    <header>
+      <strong>{{ step.num }} · {{ step.title }}</strong>
+      <span class="status-pill">{{ step.status }}</span>
+    </header>
+    <p>{{ step.why }}</p>
+    <p><small>{{ step.where }}</small></p>
+    {% if step.endpoint and step.status != 'locked' %}
+      <a href="{{ url_for(step.endpoint) }}">Open →</a>
+    {% elif step.folder and step.status != 'locked' %}
+      <code class="cmd">{{ step.do }}</code>
+    {% else %}
+      <p class="muted">Locked until earlier steps are done.</p>
+    {% endif %}
+  </article>
+  {% endfor %}
+</div>
+
+<p><a href="{{ url_for('curve') }}">Printer-friendly map view</a></p>
+{% endblock %}

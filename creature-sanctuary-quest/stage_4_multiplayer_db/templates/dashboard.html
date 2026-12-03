@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ user.username }}'s Sanctuary</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+</head>
+<body>
+  <main class="container">
+    <nav>
+      <ul><li><strong>🏰 {{ user.username }}'s Sanctuary</strong></li></ul>
+      <ul>
+        <li><a href="/leaderboard">🏆 Leaderboard</a></li>
+        <li><a href="/logout" role="button" class="outline">Logout</a></li>
+      </ul>
+    </nav>
+
+    <article>
+      <form action="/hatch" method="POST" class="grid">
+        <input type="text" name="name" placeholder="New Creature Name" required />
+        <select name="species">
+          <option value="Dragon">🐉 Dragon</option>
+          <option value="Fox">🦊 Fox</option>
+          <option value="Phoenix">🔥 Phoenix</option>
+          <option value="Turtle">🐢 Turtle</option>
+          <option value="Slime">🟢 Slime</option>
+        </select>
+        <button type="submit">🥚 Hatch</button>
+      </form>
+    </article>
+
+    <section class="grid">
+      {% for pet in creatures %}
+      <article>
+        <header>
+          <h3>{{ pet.name }} <small>(Lvl {{ pet.level }} {{ pet.species }})</small></h3>
+          <small>⭐ XP: {{ pet.xp }}</small>
+        </header>
+        <p>🍖 Hunger: {{ pet.hunger }}/100 | ⚡ Energy: {{ pet.energy }}/100</p>
+        <footer class="grid">
+          <form action="/action/{{ pet.id }}/feed" method="POST"><button>🍎 Feed</button></form>
+          <form action="/action/{{ pet.id }}/rest" method="POST"><button class="secondary">💤 Rest</button></form>
+        </footer>
+      </article>
+      {% else %}
+      <p>🥚 Your sanctuary is empty — hatch your first creature!</p>
+      {% endfor %}
+    </section>
+  </main>
+</body>
+</html>

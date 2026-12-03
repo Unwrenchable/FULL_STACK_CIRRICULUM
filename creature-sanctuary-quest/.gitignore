@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+*.db
+save_data.json
+.DS_Store
+.idea/
+.vscode/
+*.egg-info/
+dist/
+build/
+*.classroom.zip
+
+# Quest Hub local progress / lab scratch
+quest_hub/progress.json
+stage_1_terminal_pet/lab_submission.py

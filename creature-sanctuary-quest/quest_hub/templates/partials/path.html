@@ -1,0 +1,33 @@
+{# Visual journey strip — active node inferred from Flask endpoint #}
+{% set ep_map = {
+  'home': '',
+  'curve': '',
+  'world_builder': 'world',
+  'load_demo': 'world',
+  'playground': 'playground',
+  'playground_done': 'playground',
+  'code_lab': 'code_lab',
+  'terminal_dojo': 'terminal',
+  'check_python': 'terminal'
+} %}
+{% set active_id = ep_map.get(request.endpoint, '') %}
+<nav class="path" aria-label="Quest path">
+  {% for step in journey %}
+    {% set st = step.status %}
+    {% if step.endpoint %}
+      <a class="node {{ st }} {% if step.id == active_id %}here{% endif %}"
+         href="{{ url_for(step.endpoint) }}"
+         title="{{ step.title }}">
+        <span class="dot"></span>
+        <span class="label">{{ step.short }}</span>
+      </a>
+    {% else %}
+      <span class="node {{ st }} {% if step.id == active_id %}here{% endif %}"
+            title="{{ step.title }}">
+        <span class="dot"></span>
+        <span class="label">{{ step.short }}</span>
+      </span>
+    {% endif %}
+    {% if not loop.last %}<span class="rail {{ st }}" aria-hidden="true"></span>{% endif %}
+  {% endfor %}
+</nav>

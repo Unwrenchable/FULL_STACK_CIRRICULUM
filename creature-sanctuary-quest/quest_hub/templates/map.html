@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}Journey Map{% endblock %}
+{% block content %}
+<h1>📈 Learning curve at a glance</h1>
+<p>Browser on the left of the path · Terminal independence on the right.</p>
+
+<figure>
+  <table>
+    <thead>
+      <tr>
+        <th>#</th>
+        <th>Step</th>
+        <th>Why it exists</th>
+        <th>Where</th>
+        <th>Status</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for step in journey %}
+      <tr>
+        <td>{{ step.num }}</td>
+        <td>
+          {% if step.endpoint and step.status != 'locked' %}
+            <a href="{{ url_for(step.endpoint) }}">{{ step.title }}</a>
+          {% else %}
+            {{ step.title }}
+          {% endif %}
+        </td>
+        <td>{{ step.why }}</td>
+        <td>{{ step.where }}</td>
+        <td><span class="status-pill">{{ step.status }}</span></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</figure>
+
+<article>
+  <h2>How to read the top path</h2>
+  <ul>
+    <li><strong style="color:#3fb950">Green</strong> — done</li>
+    <li><strong style="color:#58a6ff">Blue</strong> — do this now</li>
+    <li><strong style="color:#d29922">Gold</strong> — unlocked folder stage</li>
+    <li><strong style="color:#484f58">Dim</strong> — locked</li>
+  </ul>
+</article>
+{% endblock %}

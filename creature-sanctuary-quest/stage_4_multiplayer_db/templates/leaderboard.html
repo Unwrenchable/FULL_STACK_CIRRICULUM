@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Leaderboard</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css" />
+</head>
+<body>
+  <main class="container">
+    <nav>
+      <ul><li><strong>🏆 Top Sanctuary Creatures</strong></li></ul>
+      <ul><li><a href="/">← Back to Sanctuary</a></li></ul>
+    </nav>
+    <table>
+      <thead>
+        <tr><th>Rank</th><th>Creature</th><th>Species</th><th>Keeper</th><th>Level</th><th>XP</th></tr>
+      </thead>
+      <tbody>
+        {% for pet in top_creatures %}
+        <tr>
+          <td>#{{ loop.index }}</td>
+          <td><strong>{{ pet.name }}</strong></td>
+          <td>{{ pet.species }}</td>
+          <td>{{ pet.owner.username }}</td>
+          <td>Lvl {{ pet.level }}</td>
+          <td>⭐ {{ pet.xp }}</td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6">No creatures ranked yet — finish TODO 4 or hatch some pets!</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

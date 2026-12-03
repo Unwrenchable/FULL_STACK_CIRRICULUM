@@ -1,0 +1,26 @@
+{
+  "theme": "Virtual Creature Sanctuary",
+  "tagline": "Care for mythical friends and level up your team!",
+  "entity_word": "creature",
+  "entity_word_plural": "creatures",
+  "types": ["Dragon", "Fox", "Phoenix", "Turtle", "Slime"],
+  "default_name": "Sparky",
+  "default_type": "Dragon",
+  "stats": {
+    "hunger": { "label": "Hunger", "emoji": "🍖" },
+    "energy": { "label": "Energy", "emoji": "⚡" },
+    "xp": { "label": "XP", "emoji": "⭐" }
+  },
+  "actions": {
+    "feed": { "label": "Feed", "emoji": "🍎", "menu": "1" },
+    "rest": { "label": "Rest", "emoji": "💤", "menu": "2" },
+    "train": { "label": "Train", "emoji": "💪", "menu": "3" },
+    "battle": { "label": "Battle", "emoji": "⚔️", "menu": "6" }
+  },
+  "flavor": {
+    "welcome": "Welcome to the Virtual Creature Sanctuary!",
+    "hatch": "hatched!",
+    "quit": "See you next time, Keeper!"
+  },
+  "creative_notes": "Classic demo world — remix freely."
+}

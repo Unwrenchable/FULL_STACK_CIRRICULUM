@@ -46,17 +46,133 @@
     });
   }
 
+  var RAIL = {
+    welcome: "Feel",
+    world: "Feel",
+    play: "Feel",
+    blocks_var: "Blocks",
+    blocks_bag: "Blocks",
+    blocks_if: "Blocks",
+    blocks_build: "Blocks",
+    blocks_python: "See Python",
+    code_lab: "Type",
+    terminal: "Terminal",
+    graduate: "Terminal",
+  };
+
+  var LAB_RECIPES = {
+    create: {
+      title: "create — make the backpack",
+      blocks: [
+        { cls: "data", text: "make backpack pet" },
+        { cls: "looks", text: 'pocket name = name' },
+        { cls: "motion", text: "pocket hunger = 50" },
+        { cls: "ops", text: "pocket energy = 50" },
+        { cls: "control", text: "pocket xp = 0" },
+      ],
+      snippet:
+        'def create_creature(name, species):\n' +
+        '    return {\n' +
+        '        "name": name,\n' +
+        '        "species": species,\n' +
+        '        "hunger": 50,\n' +
+        '        "energy": 50,\n' +
+        '        "xp": 0,\n' +
+        "    }\n",
+    },
+    feed: {
+      title: "feed — Care stack",
+      blocks: [
+        { cls: "motion", text: "change hunger by −20 (min 0)" },
+        { cls: "looks", text: "change xp by +10" },
+      ],
+      snippet:
+        "def feed_creature(pet):\n" +
+        '    pet["hunger"] = max(0, pet["hunger"] - 20)\n' +
+        '    pet["xp"] = pet["xp"] + 10\n' +
+        "    return pet\n",
+    },
+    rest: {
+      title: "rest — recharge",
+      blocks: [
+        { cls: "ops", text: "change energy by +25 (max 100)" },
+        { cls: "motion", text: "change hunger by +10" },
+      ],
+      snippet:
+        "def rest_creature(pet):\n" +
+        '    pet["energy"] = min(100, pet["energy"] + 25)\n' +
+        '    pet["hunger"] = min(100, pet["hunger"] + 10)\n' +
+        "    return pet\n",
+    },
+    train: {
+      title: "train — if gate",
+      blocks: [
+        { cls: "control", text: "if energy ≥ 20 then" },
+        { cls: "motion", text: "  change energy by −20" },
+        { cls: "motion", text: "  change hunger by +15" },
+        { cls: "looks", text: "  change xp by +30" },
+        { cls: "control", text: "else say too tired" },
+      ],
+      snippet:
+        "def train_creature(pet):\n" +
+        '    if pet["energy"] >= 20:\n' +
+        '        pet["energy"] = pet["energy"] - 20\n' +
+        '        pet["hunger"] = min(100, pet["hunger"] + 15)\n' +
+        '        pet["xp"] = pet["xp"] + 30\n' +
+        "    else:\n" +
+        '        print("too tired")\n' +
+        "    return pet\n",
+    },
+  };
+
+  function updateLearnRail() {
+    var phase = RAIL[state.step] || "Feel";
+    var order = ["Feel", "Blocks", "See Python", "Type", "Terminal"];
+    var idx = order.indexOf(phase);
+    $all(".learn-rail .rail-step").forEach(function (el, i) {
+      el.classList.toggle("on", i === idx);
+      el.classList.toggle("done", i < idx);
+    });
+  }
+
+  function showLabRecipe(fn) {
+    var recipe = LAB_RECIPES[fn] || LAB_RECIPES.create;
+    var title = $("#labVizTitle");
+    var blocks = $("#labBlocks");
+    var snip = $("#labSnippet");
+    if (title) title.textContent = recipe.title;
+    if (blocks) {
+      blocks.innerHTML = "";
+      recipe.blocks.forEach(function (b) {
+        var div = document.createElement("div");
+        div.className = "block " + b.cls + " flash";
+        div.textContent = b.text;
+        blocks.appendChild(div);
+      });
+    }
+    if (snip) snip.textContent = recipe.snippet;
+    $all(".recipe-card").forEach(function (c) {
+      c.classList.toggle("active", c.dataset.fn === fn);
+    });
+    state.labFn = fn;
+  }
+
   function showPanel() {
     $all(".panel").forEach(function (p) {
       p.classList.toggle("active", p.dataset.step === state.step);
     });
     renderDots();
+    updateLearnRail();
     updateWorldChip();
     updatePlayLabels();
     unlockTerminalBelts();
+    updateIfGate();
     var area = $("#codeArea");
     if (state.step === "code_lab" && area && !area.value.trim()) {
       area.value = (window.QUEST && window.QUEST.codeTemplate) || "";
+    }
+    if (state.step === "code_lab") {
+      showLabRecipe(state.labFn || "create");
     }
     if (state.step === "graduate") {
       loadStageRoadmap();
@@ -120,6 +236,25 @@
   }
 
   var pet = { hunger: 50, energy: 50, xp: 0 };
+
+  function setPlayViz(blocks, python) {
+    var host = $("#playBlocks");
+    var py = $("#playPython");
+    if (host) {
+      host.innerHTML = "";
+      blocks.forEach(function (b) {
+        var div = document.createElement("div");
+        div.className = "block " + b.cls + " flash";
+        div.textContent = b.text;
+        host.appendChild(div);
+      });
+    }
+    if (py) {
+      py.classList.remove("dim");
+      py.textContent = python;
+    }
+  }
+
   function renderPet(msg) {
     var bn = $("#barNeed");
     var be = $("#barEnergy");
@@ -135,20 +270,71 @@
     if (next && state.playClicks.size >= 3) next.disabled = false;
   }
 
+  function updateIfGate() {
+    var slider = $("#ifEnergy");
+    var num = $("#ifEnergyNum");
+    var energy = slider ? Number(slider.value) : 10;
+    if (num) num.textContent = String(energy);
+    var yes = energy >= 20;
+    $all("#ifStack .if-yes").forEach(function (el) {
+      el.classList.toggle("dimmed", !yes);
+      el.classList.toggle("lit", yes);
+    });
+    $all("#ifStack .if-no").forEach(function (el) {
+      el.classList.toggle("dimmed", yes);
+      el.classList.toggle("lit", !yes);
+    });
+    var head = $("#ifHead");
+    if (head) {
+      head.textContent = "if energy ≥ 20 then   (now energy = " + energy + ")";
+      head.classList.toggle("lit", true);
+    }
+    var py = $("#ifPython");
+    if (py) {
+      py.innerHTML = yes
+        ? 'if energy &gt;= 20:          <span class="hi"># TRUE → this branch</span>\n' +
+          '    energy = energy - 20\n' +
+          '    xp = xp + 30\n' +
+          "else:\n" +
+          '    print("too tired!")'
+        : 'if energy &gt;= 20:          # false\n' +
+          "    energy = energy - 20\n" +
+          "    xp = xp + 30\n" +
+          'else:                     <span class="hi"># THIS branch (energy ' + energy + ")</span>\n" +
+          '    print("too tired!")';
+    }
+  }
+
   function renderFeedStack() {
     var host = $("#feedStack");
+    var py = $("#feedPython");
     if (!host) return;
     host.innerHTML = "";
+    var lines = [];
+    if (!state.feedOrder.length) {
+      var ghost = document.createElement("div");
+      ghost.className = "block ghost";
+      ghost.textContent = "Tap blocks above…";
+      host.appendChild(ghost);
+    }
     state.feedOrder.forEach(function (id) {
       var label =
-        id === "hunger" ? "change hunger by -20 (min 0)" :
+        id === "hunger" ? "change hunger by −20 (min 0)" :
         id === "xp" ? "change xp by +10" : "delete the pet";
       var cls = id === "hunger" ? "motion" : id === "xp" ? "looks" : "control";
       var div = document.createElement("div");
-      div.className = "block " + cls;
+      div.className = "block " + cls + " flash";
       div.textContent = label;
       host.appendChild(div);
+      if (id === "hunger") lines.push('pet["hunger"] = max(0, pet["hunger"] - 20)');
+      if (id === "xp") lines.push('pet["xp"] = pet["xp"] + 10');
+      if (id === "wrong") lines.push("# !!! delete would break the game");
     });
+    if (py) {
+      py.textContent = lines.length
+        ? "def feed_creature(pet):\n    " + lines.join("\n    ") + "\n    return pet"
+        : "# stack blocks → lines appear";
+    }
     var ok = state.feedOrder.length === 2 && state.feedOrder[0] === "hunger" && state.feedOrder[1] === "xp";
     var feedNext = $("#feedNext");
     if (feedNext) feedNext.disabled = !ok;
@@ -157,7 +343,7 @@
       state.feedOrder = state.feedOrder.filter(function (x) { return x !== "wrong"; });
       renderFeedStack();
     } else if (ok) {
-      showToast($("#feedToast"), "Perfect stack!", true);
+      showToast($("#feedToast"), "Perfect stack — Python matches your blocks!", true);
     }
   }
 
@@ -416,6 +602,14 @@
         pet.xp += 10;
         state.playClicks.add("feed");
         renderPet("Care: need down, XP up");
+        setPlayViz(
+          [
+            { cls: "data", text: "when Care clicked" },
+            { cls: "motion", text: "change hunger by −20" },
+            { cls: "looks", text: "change xp by +10" },
+          ],
+          'pet["hunger"] = max(0, pet["hunger"] - 20)\npet["xp"] = pet["xp"] + 10'
+        );
       });
     }
     var btnRest = $("#btnRest");
@@ -425,6 +619,14 @@
         pet.hunger = Math.min(100, pet.hunger + 10);
         state.playClicks.add("rest");
         renderPet("Rest: energy up");
+        setPlayViz(
+          [
+            { cls: "data", text: "when Rest clicked" },
+            { cls: "ops", text: "change energy by +25" },
+            { cls: "motion", text: "change hunger by +10" },
+          ],
+          'pet["energy"] = min(100, pet["energy"] + 25)\npet["hunger"] = min(100, pet["hunger"] + 10)'
+        );
       });
     }
     var btnTrain = $("#btnTrain");
@@ -436,8 +638,23 @@
           pet.xp += 30;
           state.playClicks.add("train");
           renderPet("Train: big XP!");
+          setPlayViz(
+            [
+              { cls: "control", text: "if energy ≥ 20 then" },
+              { cls: "motion", text: "change energy by −20" },
+              { cls: "looks", text: "change xp by +30" },
+            ],
+            'if pet["energy"] >= 20:\n    pet["energy"] -= 20\n    pet["xp"] += 30'
+          );
         } else {
           renderPet("Too tired — Rest first.");
+          setPlayViz(
+            [
+              { cls: "control", text: "if energy ≥ 20 then" },
+              { cls: "looks", text: "else → say too tired!" },
+            ],
+            'if pet["energy"] >= 20:\n    ...\nelse:\n    print("too tired!")'
+          );
         }
       });
     }
@@ -445,23 +662,65 @@
     $all(".quiz").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var ok = btn.dataset.ans === "30";
-        showToast($("#varToast"), ok ? "Yes! 50 - 20 = 30." : "Not quite — start at 50, subtract 20.", ok);
+        var val = $("#varValue");
+        var slot = $("#varSlot");
+        var py = $("#varPython");
+        if (ok) {
+          if (val) {
+            val.textContent = "30";
+            val.classList.add("pop");
+            setTimeout(function () { val.classList.remove("pop"); }, 400);
+          }
+          if (slot) slot.textContent = "30";
+          if (py) {
+            py.textContent =
+              "energy = 50\n" +
+              "# after Train:\n" +
+              "energy = energy - 20   # → 30 ✓";
+          }
+        }
+        showToast($("#varToast"), ok ? "Yes! Watch the box: 50 − 20 = 30." : "Not quite — start at 50, subtract 20.", ok);
         var next = $("#varNext");
         if (next) next.disabled = !ok;
       });
     });
     $all(".quiz2").forEach(function (btn) {
       btn.addEventListener("click", function () {
+        $all(".pocket").forEach(function (p) { p.classList.remove("selected", "correct"); });
+        btn.classList.add("selected");
+        var key = btn.dataset.key || btn.dataset.ans;
         var ok = btn.dataset.ans === "energy";
-        showToast($("#bagToast"), ok ? "Right — open the energy pocket only." : "That pocket is something else.", ok);
+        if (ok) btn.classList.add("correct");
+        var py = $("#bagPython");
+        if (py) {
+          py.textContent =
+            "pet = {\n" +
+            '  "name": "Rookie",\n' +
+            '  "hunger": 50,\n' +
+            '  "energy": 50,\n' +
+            '  "xp": 0,\n' +
+            "}\n" +
+            '# open only this pocket:\npet["' + key + '"]';
+        }
+        showToast($("#bagToast"), ok ? "Right — pet[\"energy\"] opens that pocket." : "That pocket is something else.", ok);
         var next = $("#bagNext");
         if (next) next.disabled = !ok;
       });
     });
+
+    var ifEnergy = $("#ifEnergy");
+    if (ifEnergy) {
+      ifEnergy.addEventListener("input", updateIfGate);
+      updateIfGate();
+    }
+
     $all(".quiz3").forEach(function (btn) {
       btn.addEventListener("click", function () {
+        var slider = $("#ifEnergy");
+        if (slider) slider.value = "10";
+        updateIfGate();
         var ok = btn.dataset.ans === "no";
-        showToast($("#ifToast"), ok ? "Correct — the if gate blocks Train." : "10 is less than 20, so Train should stop.", ok);
+        showToast($("#ifToast"), ok ? "Correct — dim branch is blocked; else lights up." : "10 is less than 20, so Train should stop.", ok);
         var next = $("#ifNext");
         if (next) next.disabled = !ok;
       });
@@ -480,6 +739,48 @@
         var t = $("#feedToast");
         if (t) t.textContent = "";
         renderFeedStack();
+      });
+    }
+
+    function highlightMorph(line) {
+      $all(".map-src, .map-line").forEach(function (el) {
+        el.classList.toggle("hi", String(el.dataset.line) === String(line));
+      });
+    }
+    $all(".map-src").forEach(function (el) {
+      el.addEventListener("mouseenter", function () { highlightMorph(el.dataset.line); });
+      el.addEventListener("mouseleave", function () { highlightMorph(-1); });
+      el.addEventListener("click", function () { highlightMorph(el.dataset.line); });
+    });
+    $all(".map-line").forEach(function (el) {
+      el.addEventListener("mouseenter", function () { highlightMorph(el.dataset.line); });
+      el.addEventListener("mouseleave", function () { highlightMorph(-1); });
+    });
+
+    $all(".recipe-card").forEach(function (card) {
+      card.addEventListener("click", function () {
+        showLabRecipe(card.dataset.fn);
+      });
+    });
+    var insertRecipe = $("#insertRecipe");
+    if (insertRecipe) {
+      insertRecipe.addEventListener("click", function () {
+        var fn = state.labFn || "create";
+        var recipe = LAB_RECIPES[fn];
+        var area = $("#codeArea");
+        if (!recipe || !area) return;
+        var marker = "def " + fn + "_creature";
+        if (fn === "create") marker = "def create_creature";
+        var text = area.value;
+        var start = text.indexOf(marker);
+        if (start === -1) {
+          area.value = text.trimEnd() + "\n\n" + recipe.snippet;
+        } else {
+          var next = text.indexOf("\ndef ", start + 1);
+          var end = next === -1 ? text.length : next;
+          area.value = text.slice(0, start) + recipe.snippet + (next === -1 ? "" : text.slice(end));
+        }
+        showToast($("#labToast"), "Inserted " + fn + " recipe — tweak it, then Check.", true);
       });
     }
 

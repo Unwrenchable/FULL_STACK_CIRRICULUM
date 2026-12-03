@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quest Adventure — blocks first, then Python</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='adventure.css', v='5') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='adventure.css', v='6') }}" />
 </head>
 <body>
   <div class="shell">
@@ -17,8 +17,19 @@
     </div>
 
     <p class="muted" style="margin-top:0">
-      One page · one step · ask <strong>Hint</strong> anytime · open <strong>Helper</strong> for recipes &amp; commands.
+      Visual first · blocks look like code · then you type. Hint anytime · <strong>Helper</strong> for recipes.
     </p>
+    <div class="learn-rail" aria-hidden="true">
+      <span class="rail-step on">Feel</span>
+      <span class="rail-arrow">→</span>
+      <span class="rail-step">Blocks</span>
+      <span class="rail-arrow">→</span>
+      <span class="rail-step">See Python</span>
+      <span class="rail-arrow">→</span>
+      <span class="rail-step">Type</span>
+      <span class="rail-arrow">→</span>
+      <span class="rail-step">Terminal</span>
+    </div>
     <div class="dots" id="dots" aria-label="Progress"></div>
 
     {% macro goal_hint(step_id) -%}
@@ -82,19 +93,29 @@
       <p class="kicker">Step 3 · Feel the rules</p>
       <h2>Click before you code</h2>
       {{ goal_hint('play') }}
-      <div class="stage-card">
-        <h3 id="petTitle">Buddy</h3>
-        <label id="lblNeed">Need</label>
-        <progress id="barNeed" max="100" value="50"></progress>
-        <label id="lblEnergy">Energy</label>
-        <progress id="barEnergy" max="100" value="50"></progress>
-        <p id="xpLine">⭐ XP: 0</p>
-        <div class="nav-row">
-          <button type="button" id="btnFeed" class="secondary">Care</button>
-          <button type="button" id="btnRest" class="secondary">Rest</button>
-          <button type="button" id="btnTrain">Train</button>
+      <div class="duo">
+        <div class="stage-card">
+          <h3 id="petTitle">Buddy</h3>
+          <label id="lblNeed">Need</label>
+          <progress id="barNeed" max="100" value="50"></progress>
+          <label id="lblEnergy">Energy</label>
+          <progress id="barEnergy" max="100" value="50"></progress>
+          <p id="xpLine">⭐ XP: 0</p>
+          <div class="nav-row">
+            <button type="button" id="btnFeed" class="secondary">Care</button>
+            <button type="button" id="btnRest" class="secondary">Rest</button>
+            <button type="button" id="btnTrain">Train</button>
+          </div>
+          <p id="playLog" class="muted">Try each button once — watch the blocks light up.</p>
         </div>
-        <p id="playLog" class="muted">Try each button once.</p>
+        <div class="viz-pane">
+          <p class="viz-label">What just ran (blocks)</p>
+          <div class="blocks" id="playBlocks">
+            <div class="block ghost">Press Care, Rest, or Train…</div>
+          </div>
+          <p class="viz-label">Same idea as Python</p>
+          <pre class="python-reveal dim" id="playPython"># code appears when you click</pre>
+        </div>
       </div>
       <div class="nav-row">
         <button type="button" class="secondary" data-goto="world">← Back</button>
@@ -106,14 +127,29 @@
       <p class="kicker">Step 4 · Block: variable</p>
       <h2>A labeled box for a number</h2>
       {{ goal_hint('blocks_var') }}
-      <div class="blocks">
-        <div class="block data">set energy to <input class="slot" value="50" readonly /></div>
-      </div>
-      <div class="help"><strong>Quiz:</strong> energy is 50. Train removes 20. What is left?</div>
-      <div class="palette">
-        <button type="button" class="block ops quiz" data-ans="30">30</button>
-        <button type="button" class="block ops quiz" data-ans="70">70</button>
-        <button type="button" class="block ops quiz" data-ans="20">20</button>
+      <div class="duo">
+        <div>
+          <div class="var-box" id="varBox">
+            <span class="var-name">energy</span>
+            <span class="var-value" id="varValue">50</span>
+          </div>
+          <div class="blocks">
+            <div class="block data">set energy to <span class="slot-pill" id="varSlot">50</span></div>
+            <div class="block motion" id="varChangeBlock">change energy by −20</div>
+          </div>
+          <div class="help"><strong>Quiz:</strong> energy starts at 50. Train removes 20. What’s left in the box?</div>
+          <div class="palette">
+            <button type="button" class="block ops quiz" data-ans="30">30</button>
+            <button type="button" class="block ops quiz" data-ans="70">70</button>
+            <button type="button" class="block ops quiz" data-ans="20">20</button>
+          </div>
+        </div>
+        <div class="viz-pane">
+          <p class="viz-label">Python spelling</p>
+          <pre class="python-reveal" id="varPython">energy = 50
+# after Train:
+energy = energy - 20   # → ?</pre>
+        </div>
       </div>
       <div id="varToast"></div>
       <div class="nav-row">
@@ -126,18 +162,28 @@
       <p class="kicker">Step 5 · Block: backpack</p>
       <h2>Dictionary = many pockets</h2>
       {{ goal_hint('blocks_bag') }}
-      <div class="blocks">
-        <div class="block data">backpack pet</div>
-        <div class="block looks">name → Rookie</div>
-        <div class="block motion">hunger → 50</div>
-        <div class="block ops">energy → 50</div>
-        <div class="block control">xp → 0</div>
-      </div>
-      <div class="help"><strong>Quiz:</strong> To change only energy, which pocket?</div>
-      <div class="palette">
-        <button type="button" class="block quiz2" data-ans="energy">energy</button>
-        <button type="button" class="block quiz2" data-ans="name">name</button>
-        <button type="button" class="block quiz2" data-ans="xp">xp</button>
+      <div class="duo">
+        <div>
+          <div class="backpack" id="backpack">
+            <div class="backpack-title">🎒 pet</div>
+            <button type="button" class="pocket quiz2" data-ans="name" data-key="name"><span>name</span><strong>Rookie</strong></button>
+            <button type="button" class="pocket quiz2" data-ans="hunger" data-key="hunger"><span>hunger</span><strong>50</strong></button>
+            <button type="button" class="pocket quiz2" data-ans="energy" data-key="energy"><span>energy</span><strong>50</strong></button>
+            <button type="button" class="pocket quiz2" data-ans="xp" data-key="xp"><span>xp</span><strong>0</strong></button>
+          </div>
+          <div class="help"><strong>Quiz:</strong> Tap the pocket you’d open to change <em>only</em> energy.</div>
+        </div>
+        <div class="viz-pane">
+          <p class="viz-label">Python spelling</p>
+          <pre class="python-reveal" id="bagPython">pet = {
+  "name": "Rookie",
+  "hunger": 50,
+  "energy": 50,
+  "xp": 0,
+}
+# tap a pocket →
+# pet["…"] = …</pre>
+        </div>
       </div>
       <div id="bagToast"></div>
       <div class="nav-row">
@@ -150,17 +196,33 @@
       <p class="kicker">Step 6 · Block: if</p>
       <h2>Only Train when energy is enough</h2>
       {{ goal_hint('blocks_if') }}
-      <div class="blocks">
-        <div class="block control">if energy ≥ 20 then</div>
-        <div class="block motion" style="margin-left:1rem">change energy by −20</div>
-        <div class="block looks" style="margin-left:1rem">change xp by +30</div>
-        <div class="block control">else</div>
-        <div class="block looks" style="margin-left:1rem">say “too tired!”</div>
-      </div>
-      <div class="help"><strong>Quiz:</strong> energy is 10. Does Train work?</div>
-      <div class="palette">
-        <button type="button" class="block quiz3" data-ans="no">No</button>
-        <button type="button" class="block quiz3" data-ans="yes">Yes</button>
+      <div class="duo">
+        <div>
+          <label class="slider-label">Set energy to try the gate:
+            <input type="range" id="ifEnergy" min="0" max="50" value="10" step="5" />
+            <strong id="ifEnergyNum">10</strong>
+          </label>
+          <div class="blocks if-stack" id="ifStack">
+            <div class="block control" id="ifHead">if energy ≥ 20 then</div>
+            <div class="block motion nest if-yes">change energy by −20</div>
+            <div class="block looks nest if-yes">change xp by +30</div>
+            <div class="block control">else</div>
+            <div class="block looks nest if-no">say “too tired!”</div>
+          </div>
+          <div class="help"><strong>Quiz:</strong> With energy at <strong>10</strong>, does Train work? (slide first if you want)</div>
+          <div class="palette">
+            <button type="button" class="block quiz3" data-ans="no">No</button>
+            <button type="button" class="block quiz3" data-ans="yes">Yes</button>
+          </div>
+        </div>
+        <div class="viz-pane">
+          <p class="viz-label">Python spelling</p>
+          <pre class="python-reveal" id="ifPython">if energy &gt;= 20:
+    energy = energy - 20
+    xp = xp + 30
+else:
+    print("too tired!")</pre>
+        </div>
       </div>
       <div id="ifToast"></div>
       <div class="nav-row">
@@ -173,14 +235,24 @@
       <p class="kicker">Step 7 · Stack blocks</p>
       <h2>Build Care / Feed</h2>
       {{ goal_hint('blocks_build') }}
-      <p>Tap pieces in the correct order (wrong piece = joke trap).</p>
-      <div class="palette" id="feedPalette">
-        <button type="button" class="block motion feed-piece" data-id="hunger">change hunger by −20</button>
-        <button type="button" class="block looks feed-piece" data-id="xp">change xp by +10</button>
-        <button type="button" class="block control feed-piece" data-id="wrong">delete the pet</button>
+      <p>Tap pieces in the correct order. Watch Python write itself on the right.</p>
+      <div class="duo">
+        <div>
+          <div class="palette" id="feedPalette">
+            <button type="button" class="block motion feed-piece" data-id="hunger">change hunger by −20</button>
+            <button type="button" class="block looks feed-piece" data-id="xp">change xp by +10</button>
+            <button type="button" class="block control feed-piece" data-id="wrong">delete the pet</button>
+          </div>
+          <p class="muted">Your stack:</p>
+          <div class="blocks" id="feedStack">
+            <div class="block ghost">Tap blocks above…</div>
+          </div>
+        </div>
+        <div class="viz-pane">
+          <p class="viz-label">Live Python preview</p>
+          <pre class="python-reveal" id="feedPython"># stack blocks → lines appear</pre>
+        </div>
       </div>
-      <p class="muted">Your stack:</p>
-      <div class="blocks" id="feedStack"></div>
       <div id="feedToast"></div>
       <div class="nav-row">
         <button type="button" class="secondary" id="feedReset">Reset</button>
@@ -191,13 +263,29 @@
 
     <section class="panel" data-step="blocks_python">
       <p class="kicker">Step 8 · Blocks become Python</p>
-      <h2>Computer spelling of your stack</h2>
+      <h2>Same Care stack — two spellings</h2>
       {{ goal_hint('blocks_python') }}
-      <div class="python-reveal">pet["hunger"] = max(0, pet["hunger"] - 20)
-pet["xp"] = pet["xp"] + 10</div>
+      <div class="morph">
+        <div class="morph-col">
+          <p class="viz-label">Scratch-style</p>
+          <div class="blocks">
+            <div class="block data map-src" data-line="0">when Care clicked</div>
+            <div class="block motion map-src" data-line="1">change hunger by −20 (min 0)</div>
+            <div class="block looks map-src" data-line="2">change xp by +10</div>
+          </div>
+        </div>
+        <div class="morph-arrow" aria-hidden="true">⇒</div>
+        <div class="morph-col">
+          <p class="viz-label">Python</p>
+          <pre class="python-reveal map-code" id="morphPython"><span class="map-line" data-line="0">def feed_creature(pet):</span>
+<span class="map-line" data-line="1">    pet["hunger"] = max(0, pet["hunger"] - 20)</span>
+<span class="map-line" data-line="2">    pet["xp"] = pet["xp"] + 10</span>
+<span class="map-line">    return pet</span></pre>
+        </div>
+      </div>
       <div class="help">
-        <strong>Translation:</strong> <code>pet["hunger"]</code> means “open the hunger pocket.”
-        Helper → Code recipes has the full Stage 1 shapes.
+        <strong>Hover</strong> a block or a Python line — they light up together.
+        <code>pet["hunger"]</code> means “open the hunger pocket.”
       </div>
       <div class="nav-row">
         <button type="button" class="secondary" data-goto="blocks_build">← Back</button>
@@ -210,10 +298,36 @@ pet["xp"] = pet["xp"] + 10</div>
       <h2>Fill the function recipes</h2>
       {{ goal_hint('code_lab') }}
       <div class="help">
-        <strong>Do this:</strong> replace each <code>pass</code> / finish each function using Helper → <em>Code recipes</em>.
-        Then press <strong>Check my code</strong>. Red messages tell you which part still needs work.
+        <strong>Do this:</strong> pick a recipe card → see its blocks → type that into the editor (or use <em>Insert recipe</em>).
+        Then <strong>Check my code</strong>.
       </div>
-      <textarea class="code" id="codeArea"></textarea>
+      <div class="lab-layout">
+        <div class="lab-recipes">
+          <button type="button" class="recipe-card active" data-fn="create">
+            <strong>create_creature</strong>
+            <span>make the backpack</span>
+          </button>
+          <button type="button" class="recipe-card" data-fn="feed">
+            <strong>feed_creature</strong>
+            <span>Care stack you built</span>
+          </button>
+          <button type="button" class="recipe-card" data-fn="rest">
+            <strong>rest_creature</strong>
+            <span>energy up, need up a bit</span>
+          </button>
+          <button type="button" class="recipe-card" data-fn="train">
+            <strong>train_creature</strong>
+            <span>if-gate you practiced</span>
+          </button>
+          <div class="viz-pane lab-viz">
+            <p class="viz-label" id="labVizTitle">create — blocks</p>
+            <div class="blocks" id="labBlocks"></div>
+            <pre class="python-reveal" id="labSnippet"></pre>
+            <button type="button" class="secondary" id="insertRecipe">Insert this recipe into editor</button>
+          </div>
+        </div>
+        <textarea class="code" id="codeArea" spellcheck="false"></textarea>
+      </div>
       <div class="nav-row">
         <button type="button" class="secondary" data-goto="blocks_python">← Back</button>
         <button type="button" class="secondary" id="helperOpen2">Open Code recipes</button>
@@ -310,6 +424,6 @@ pet["xp"] = pet["xp"] + 10</div>
       goals: {{ step_goals|tojson }}
     };
   </script>
-  <script src="{{ url_for('static', filename='adventure.js', v='5') }}"></script>
+  <script src="{{ url_for('static', filename='adventure.js', v='6') }}"></script>
 </body>
 </html>

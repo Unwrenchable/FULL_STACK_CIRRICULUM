@@ -12,12 +12,12 @@ One browser page. **No tabs to juggle.** Progress dots = your only map.
 
 1. Welcome — what the game meters mean  
 2. Name your world — story only  
-3. Click playground — feel Care / Rest / Train  
-4–7. **Building blocks** (variables, backpack/dict, if, stack Feed)  
-8. See the Python spelling of your stack  
-9. Type a little code + Check button  
+3. Click playground — meters + live blocks/Python appear together  
+4–7. **Building blocks** (variable box, backpack pockets, if slider, stack Feed)  
+8. Hover morph: Scratch stack ⇔ Python lines light up together  
+9. Code Lab: recipe cards (blocks) beside the editor, then Check  
 10. Terminal belts — one command each  
-11. Graduate → Stages 2–6 folders (unlock one-by-one; Check buttons run pytest)  
+11. Graduate → Stages 2–6 folders   (unlock one-by-one; Check buttons run pytest)  
     Stage 5 = **100** full-stack · Stage 6 = bonus AI · see [OUTCOMES.md](OUTCOMES.md)  
 
 ## Stuck?

@@ -20,13 +20,19 @@ One browser page. **No tabs to juggle.** Progress dots = your only map.
 11. Graduate → Stages 2–6 folders   (unlock one-by-one; Check buttons run pytest)  
     Stage 5 = **100** full-stack · Stage 6 = bonus AI · see [OUTCOMES.md](OUTCOMES.md)  
 
+## Words grow with you
+
+Each step shows **Words this step** (plain meaning → real term → “Missions say…”).  
+The **Words so far** bar keeps every term you’ve unlocked. Missions reuse that phrasing on purpose.
+
 ## Stuck?
 
 1. Read the yellow **Goal** on the step  
-2. Press **💡 Need a hint?** (one clue at a time)  
-3. Open **🛟 Helper** for cheat sheets  
-4. Read [HELPER.md](HELPER.md) offline  
-5. AI coach must follow [TUTOR_RULES.md](TUTOR_RULES.md)  
+2. Read **Words this step** so the phrasing feels familiar  
+3. Press **💡 Need a hint?** (one clue at a time)  
+4. Open **🛟 Helper** → Vocabulary / recipes  
+5. Read [HELPER.md](HELPER.md) offline  
+6. AI coach must follow [TUTOR_RULES.md](TUTOR_RULES.md)  
 
 ## Design rules
 

@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quest Adventure — blocks first, then Python</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='adventure.css', v='6') }}" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='adventure.css', v='7') }}" />
 </head>
 <body>
   <div class="shell">
@@ -17,7 +17,7 @@
     </div>
 
     <p class="muted" style="margin-top:0">
-      Visual first · blocks look like code · then you type. Hint anytime · <strong>Helper</strong> for recipes.
+      Visual first · learn the <strong>words</strong> as you go · then type. Hint anytime · <strong>Helper</strong> for recipes.
     </p>
     <div class="learn-rail" aria-hidden="true">
       <span class="rail-step on">Feel</span>
@@ -31,9 +31,18 @@
       <span class="rail-step">Terminal</span>
     </div>
     <div class="dots" id="dots" aria-label="Progress"></div>
+    <div class="vocab-bar" id="vocabBar" aria-live="polite">
+      <span class="vocab-bar-label">Words so far</span>
+      <div class="vocab-chips" id="vocabChips"></div>
+      <div id="vocabToast" class="toast" hidden></div>
+    </div>
 
     {% macro goal_hint(step_id) -%}
       <div class="goal">{{ step_goals.get(step_id, '') }}</div>
+      <div class="vocab-now" data-vocab-step="{{ step_id }}">
+        <p class="viz-label">Words this step</p>
+        <div class="vocab-cards"></div>
+      </div>
       <div class="hint-box" data-hint-step="{{ step_id }}">
         <button type="button" class="secondary hint-btn">💡 Need a hint?</button>
         <ol class="hint-list" hidden></ol>
@@ -41,18 +50,18 @@
     {%- endmacro %}
 
     <section class="panel" data-step="welcome">
-      <p class="kicker">Step 1 · Welcome</p>
+      <p class="kicker">Step 1 · Welcome · words: <em>stat</em>, <em>engine key</em></p>
       <h2>What are we making?</h2>
       {{ goal_hint('welcome') }}
-      <p>A tiny game. Characters have three meters:</p>
+      <p>A tiny game. Characters have three <strong>meters</strong> (coders say <strong>stats</strong>):</p>
       <div class="blocks">
-        <div class="block data">🎒 Need (hunger)</div>
-        <div class="block motion">⚡ Energy</div>
-        <div class="block looks">⭐ XP</div>
+        <div class="block data">🎒 Need · engine key <code>hunger</code></div>
+        <div class="block motion">⚡ Energy · engine key <code>energy</code></div>
+        <div class="block looks">⭐ XP · engine key <code>xp</code></div>
       </div>
       <div class="help">
-        <strong>How this page works:</strong> finish the Goal → use Hint if stuck → press the green button.
-        Helper (top right) always has cheat sheets.
+        <strong>How phrasing works:</strong> missions say the friendly word and the real term together
+        (example: “lower Need / <code>hunger</code>”). Finish the Goal → Hint if stuck → green button.
       </div>
       <div class="nav-row">
         <button type="button" class="good" data-complete="welcome">Got it — invent my world →</button>
@@ -60,7 +69,7 @@
     </section>
 
     <section class="panel" data-step="world">
-      <p class="kicker">Step 2 · Your story</p>
+      <p class="kicker">Step 2 · Your story · words: <em>theme</em>, <em>entity</em></p>
       <h2>Name your world</h2>
       {{ goal_hint('world') }}
       <p>Still not coding. Pick a pack or invent a name.</p>
@@ -90,7 +99,7 @@
     </section>
 
     <section class="panel" data-step="play">
-      <p class="kicker">Step 3 · Feel the rules</p>
+      <p class="kicker">Step 3 · Feel the rules · words: <em>action</em>, <em>block</em></p>
       <h2>Click before you code</h2>
       {{ goal_hint('play') }}
       <div class="duo">
@@ -124,7 +133,7 @@
     </section>
 
     <section class="panel" data-step="blocks_var">
-      <p class="kicker">Step 4 · Block: variable</p>
+      <p class="kicker">Step 4 · Variable · words: <em>variable</em>, <em>assignment</em></p>
       <h2>A labeled box for a number</h2>
       {{ goal_hint('blocks_var') }}
       <div class="duo">
@@ -159,7 +168,7 @@ energy = energy - 20   # → ?</pre>
     </section>
 
     <section class="panel" data-step="blocks_bag">
-      <p class="kicker">Step 5 · Block: backpack</p>
+      <p class="kicker">Step 5 · Dictionary · words: <em>dict</em>, <em>key</em></p>
       <h2>Dictionary = many pockets</h2>
       {{ goal_hint('blocks_bag') }}
       <div class="duo">
@@ -193,7 +202,7 @@ energy = energy - 20   # → ?</pre>
     </section>
 
     <section class="panel" data-step="blocks_if">
-      <p class="kicker">Step 6 · Block: if</p>
+      <p class="kicker">Step 6 · If / else · words: <em>condition</em>, <em>branch</em></p>
       <h2>Only Train when energy is enough</h2>
       {{ goal_hint('blocks_if') }}
       <div class="duo">
@@ -232,7 +241,7 @@ else:
     </section>
 
     <section class="panel" data-step="blocks_build">
-      <p class="kicker">Step 7 · Stack blocks</p>
+      <p class="kicker">Step 7 · Sequence · words: <em>statement</em>, <em>expression</em></p>
       <h2>Build Care / Feed</h2>
       {{ goal_hint('blocks_build') }}
       <p>Tap pieces in the correct order. Watch Python write itself on the right.</p>
@@ -262,7 +271,7 @@ else:
     </section>
 
     <section class="panel" data-step="blocks_python">
-      <p class="kicker">Step 8 · Blocks become Python</p>
+      <p class="kicker">Step 8 · Syntax · words: <em>syntax</em>, <em>indentation</em></p>
       <h2>Same Care stack — two spellings</h2>
       {{ goal_hint('blocks_python') }}
       <div class="morph">
@@ -294,7 +303,7 @@ else:
     </section>
 
     <section class="panel" data-step="code_lab">
-      <p class="kicker">Step 9 · First typed code</p>
+      <p class="kicker">Step 9 · Functions · words: <em>function</em>, <em>parameter</em>, <em>return</em></p>
       <h2>Fill the function recipes</h2>
       {{ goal_hint('code_lab') }}
       <div class="help">
@@ -337,7 +346,7 @@ else:
     </section>
 
     <section class="panel" data-step="terminal">
-      <p class="kicker">Step 10 · Terminal belts</p>
+      <p class="kicker">Step 10 · Terminal · words: <em>CLI</em>, <em>pytest</em></p>
       <h2>One command at a time</h2>
       {{ goal_hint('terminal') }}
       <div class="help">
@@ -375,7 +384,7 @@ else:
     </section>
 
     <section class="panel" data-step="graduate">
-      <p class="kicker">Done with training wheels · 0 → 100 path</p>
+      <p class="kicker">Graduate · words: <em>MISSION.md</em>, <em>starter.py</em></p>
       <h2>Stages 2–6 — one skill at a time</h2>
       {{ goal_hint('graduate') }}
       <p>Same game, bigger powers. Unlock the next folder only after the previous pytest is green. Open each folder’s <code>MISSION.md</code>.</p>
@@ -421,9 +430,10 @@ else:
       steps: {{ steps|tojson }},
       codeTemplate: {{ code_template|tojson }},
       hints: {{ step_hints|tojson }},
-      goals: {{ step_goals|tojson }}
+      goals: {{ step_goals|tojson }},
+      vocab: {{ vocab_by_step|tojson }}
     };
   </script>
-  <script src="{{ url_for('static', filename='adventure.js', v='6') }}"></script>
+  <script src="{{ url_for('static', filename='adventure.js', v='7') }}"></script>
 </body>
 </html>

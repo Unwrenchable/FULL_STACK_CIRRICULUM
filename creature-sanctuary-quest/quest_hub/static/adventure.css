@@ -560,3 +560,101 @@ textarea.code {
 .recipe-card.active, .recipe-card:hover { border-color: var(--accent); }
 .lab-viz { margin-top: 0.35rem; }
 .lab-layout textarea.code { min-height: 360px; }
+
+/* Progressive vocabulary */
+.vocab-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 1rem;
+  padding: 0.55rem 0.7rem;
+  background: #121a2b;
+  border: 1px solid #2a3550;
+  border-radius: 12px;
+}
+.vocab-bar .toast {
+  flex: 1 1 100%;
+  margin-top: 0.25rem;
+}
+.vocab-bar-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-right: 0.25rem;
+}
+.vocab-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.vocab-chip {
+  background: #243552 !important;
+  color: #d7e3ff !important;
+  border-radius: 999px !important;
+  padding: 0.28rem 0.65rem !important;
+  font-size: 0.78rem !important;
+  font-weight: 700 !important;
+}
+.vocab-chip:hover { background: #31486e !important; }
+.vocab-now {
+  margin: 0.35rem 0 0.85rem;
+}
+.vocab-cards {
+  display: grid;
+  gap: 0.55rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 700px) {
+  .vocab-cards { grid-template-columns: 1fr 1fr; }
+}
+.vocab-card {
+  background: #0f1626;
+  border: 1px solid #35507a;
+  border-radius: 12px;
+  padding: 0.65rem 0.75rem;
+  animation: rise 0.3s ease;
+}
+.vocab-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.45rem;
+  margin-bottom: 0.35rem;
+}
+.vocab-card-top strong {
+  color: #9ec1ff;
+  font-size: 1rem;
+}
+.vocab-plain {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.vocab-say {
+  margin: 0.2rem 0;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.82rem;
+  color: #d6e4ff;
+  background: #0a0f18;
+  border-radius: 8px;
+  padding: 0.4rem 0.55rem;
+}
+.vocab-say span {
+  display: inline-block;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--warn);
+  font-weight: 800;
+  margin-right: 0.35rem;
+}
+.panel code {
+  font-family: ui-monospace, Consolas, monospace;
+  background: #0a0f18;
+  padding: 0.05rem 0.35rem;
+  border-radius: 6px;
+  font-size: 0.9em;
+}

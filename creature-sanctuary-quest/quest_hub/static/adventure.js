@@ -135,6 +135,73 @@
     });
   }
 
+  function vocabForStep(stepId) {
+    var all = (window.QUEST && window.QUEST.vocab) || {};
+    return all[stepId] || [];
+  }
+
+  function unlockedVocab() {
+    var seen = {};
+    var list = [];
+    var idx = state.steps.indexOf(state.step);
+    if (idx < 0) idx = 0;
+    state.steps.forEach(function (id, i) {
+      if (i > idx && !state.completed.has(id)) return;
+      vocabForStep(id).forEach(function (word) {
+        if (seen[word.id]) return;
+        seen[word.id] = true;
+        list.push(word);
+      });
+    });
+    return list;
+  }
+
+  function renderVocabBar() {
+    var host = $("#vocabChips");
+    if (!host) return;
+    host.innerHTML = "";
+    unlockedVocab().forEach(function (word) {
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "vocab-chip";
+      btn.textContent = word.term;
+      btn.title = word.plain + " — " + word.means;
+      btn.addEventListener("click", function () {
+        var toast = $("#vocabToast");
+        if (toast) {
+          toast.hidden = false;
+          showToast(
+            toast,
+            word.term + " = " + word.plain + " · Missions say: " + word.say,
+            true
+          );
+        }
+      });
+      host.appendChild(btn);
+    });
+  }
+
+  function renderStepVocab() {
+    $all(".vocab-now").forEach(function (box) {
+      var stepId = box.dataset.vocabStep;
+      var cards = box.querySelector(".vocab-cards");
+      if (!cards) return;
+      cards.innerHTML = "";
+      vocabForStep(stepId).forEach(function (word) {
+        var article = document.createElement("article");
+        article.className = "vocab-card";
+        article.innerHTML =
+          "<div class='vocab-card-top'>" +
+          "<strong>" + word.term + "</strong>" +
+          "<span class='vocab-plain'>" + word.plain + "</span>" +
+          "</div>" +
+          "<p class='vocab-say'><span>Missions say</span> " + word.say + "</p>" +
+          "<p class='muted'>" + word.means + "</p>";
+        cards.appendChild(article);
+      });
+    });
+  }
+
   function showLabRecipe(fn) {
     var recipe = LAB_RECIPES[fn] || LAB_RECIPES.create;
     var title = $("#labVizTitle");
@@ -163,6 +230,8 @@
     });
     renderDots();
     updateLearnRail();
+    renderVocabBar();
+    renderStepVocab();
     updateWorldChip();
     updatePlayLabels();
     unlockTerminalBelts();

@@ -1,14 +1,16 @@
 # Stage 2: Class Factory + Save File (Still YOUR World)
 
-Stage 1 used one dictionary. Now you want a **team** that survives closing the terminal.
+Stage 1 used one **dictionary** (backpack). Now you want a **team** that survives closing the terminal.
 
-Same engine stats. Your `my_world.json` still drives the menu voice.
+Same engine **stats** / **keys**. Your `my_world.json` still drives the menu voice.
+
+New words this stage: **class** (blueprint for many creatures) · **method** (function that lives on the object) · **JSON** (save file spelling of your dicts).
 
 ### Core Path (must pass pytest)
 
-1. **`Creature.__init__`:** Store `name`, `species`, `hunger`, `energy`, `xp`.
-2. **`battle`:** Both need energy >= 25; both lose 25 energy and gain +40 XP; return True/False.
-3. **`to_dict` / `from_dict`:** Serialize and rebuild for JSON.
+1. **`Creature.__init__`:** Store `name`, `species`, `hunger`, `energy`, `xp` (same keys as Stage 1).
+2. **`battle`:** Both need energy >= 25 (**condition**); both lose 25 energy and gain +40 XP; **return** True/False.
+3. **`to_dict` / `from_dict`:** Turn the object into a **dict** / rebuild from a dict (for JSON).
 4. **`save_sanctuary` / `load_sanctuary`:** Write/read JSON; missing file -> [] via try/except FileNotFoundError.
 
 ```bash

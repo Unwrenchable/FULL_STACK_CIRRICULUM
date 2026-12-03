@@ -20,11 +20,25 @@ In the browser Hub, the same cards live under **🛟 Helper**.
 | `energy` | Readiness | — | +25 (max 100) | −20 if ≥ 20 |
 | `xp` | Progress | +10 | — | +30 |
 
-## Building-block words
+## Building-block words (plain → real term)
 
-- **Variable** = labeled box → `energy = 50`  
-- **Dictionary / backpack** = many pockets → `pet["energy"]`  
-- **If** = gate → only run when check is true  
+The Hub teaches these as you go. Missions use the same phrasing.
+
+| Plain | Term | How missions say it |
+| ----- | ---- | ------------------- |
+| Meter on the character | **stat** | hunger / energy / xp |
+| Labeled box | **variable** | `energy = 50` |
+| Put a value in the box | **assignment** | `energy = energy - 20` |
+| Backpack with pockets | **dictionary** | `pet = { ... }` |
+| Pocket label | **key** | `pet["energy"]` |
+| Yes/no check | **condition** | `energy >= 20` |
+| Which path runs | **if / else** | if … else … |
+| Named recipe of steps | **function** | `def feed_creature(pet):` |
+| Ingredient you pass in | **parameter** | the `pet` in parentheses |
+| Hand the result back | **return** | `return pet` |
+| Robot that checks work | **pytest** | gray command in MISSION.md |
+
+Helper drawer → **Vocabulary** card has the short list.
 
 ## Stage 1 code recipes
 

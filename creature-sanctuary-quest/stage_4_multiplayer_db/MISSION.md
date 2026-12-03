@@ -28,4 +28,4 @@ Then open the preview URL, register a keeper name, hatch a creature, and check t
 
 ### 🏆 Rank Reward
 
-Pass the tests to unlock: **Database Master** → Stage 5 (Final Boss)!
+Pass the tests, then Hub graduate → **Check this stage** to unlock Stage 5 (**Database Master** → Final Boss).

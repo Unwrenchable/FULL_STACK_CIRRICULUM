@@ -33,4 +33,4 @@ pytest stage_3_web_portal/test_stage_3.py -s
 
 ### 🏆 Rank Reward
 
-Pass the tests to unlock: **Web Portal Wizard** → Stage 4!
+Pass the tests, then Hub graduate → **Check this stage** to unlock Stage 4 (**Web Portal Wizard**).
